@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegispm-yubi"
+version = "1.0.0"
+description = "AegisPM: compliant multi-account autonomous portfolio management simulator"
+requires-python = "==3.12.*"
+dependencies = []
+
+[project.scripts]
+aegispm = "aegispm.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisPM // Portfolio & Compliance Workstation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%23111827'/%3E%3Cpath d='M18 4L30 8.8V17.4C30 24.4 24.8 29.8 18 32C11.2 29.8 6 24.4 6 17.4V8.8L18 4Z' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpath d='M12 22L16.5 13L19.5 18L24 12' fill='none' stroke='%23f8fafc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b0e14;
+      --card: #111622;
+      --secondary: #1a2234;
+      --border: #232d42;
+      --card-border: #1b2333;
+      --foreground: #e6edf7;
+      --muted-foreground: #8b9bb4;
+      --secondary-foreground: #cbd5e1;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --placeholder: #64748b;
+      --link: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --chart-1: #38bdf8;
+      --chart-2: #a78bfa;
+      --chart-3: #34d399;
+      --chart-4: #fbbf24;
+      --chart-5: #f472b6;
+      --chart-6: #fb7185;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Workstation Command Bar -->
+    <header class="border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-20">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- AegisPM Brand Logo Lockup -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-9 h-9 rounded-md border border-[var(--border)] bg-[var(--background)] flex items-center justify-center shrink-0 relative">
+              <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-label="AegisPM Logo">
+                <!-- Outer Shield Crest -->
+                <path d="M18 3.5L30.5 8.5V17.2C30.5 24.6 25.1 30.2 18 32.5C10.9 30.2 5.5 24.6 5.5 17.2V8.5L18 3.5Z"
+                      stroke="var(--primary)" stroke-width="1.8" fill="var(--secondary)" fill-opacity="0.55" />
+                <!-- Inner Precision Shield Frame -->
+                <path d="M18 7L27 10.6V17.1C27 22.7 23.1 27 18 28.9C12.9 27 9 22.7 9 17.1V10.6L18 7Z"
+                      stroke="var(--border)" stroke-width="1" />
+                <!-- Aegis Chevron + Portfolio Growth Trace -->
+                <path d="M11.5 21.5L15.8 13.5L19.2 18.2L24.5 12.2"
+                      stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="24.5" cy="12.2" r="1.8" fill="var(--success)" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-bold tracking-tight">AEGIS<span class="text-[var(--primary)]">PM</span></span>
+                <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+                  RUN_42 · 504D
+                </span>
+              </div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)] hidden sm:block">
+                COMPLIANT PORTFOLIO ENGINE · 50 MANDATES · 0.46s
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View Switcher (Segmented Control) -->
+        <nav class="flex items-center gap-1 p-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] overflow-x-auto whitespace-nowrap max-w-full">
+          <button data-view="desk" class="nav-btn px-2.5 py-1 text-xs font-medium rounded bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            Desk Overview
+          </button>
+          <button data-view="mandates" class="nav-btn px-2.5 py-1 text-xs font-medium rounded text-[var(--muted-foreground)] border border-transparent hover:text-[var(--foreground)]">
+            Mandate Book (50)
+          </button>
+          <button data-view="blotter" class="nav-btn px-2.5 py-1 text-xs font-medium rounded text-[var(--muted-foreground)] border border-transparent hover:text-[var(--foreground)]">
+            Execution & Blotter
+          </button>
+          <button data-view="policy" class="nav-btn px-2.5 py-1 text-xs font-medium rounded text-[var(--muted-foreground)] border border-transparent hover:text-[var(--foreground)]">
+            Compliance Gate
+          </button>
+        </nav>
+
+        <!-- Gate Status -->
+        <div class="hidden lg:flex items-center gap-2 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          <span class="text-[var(--success)] font-medium">GATE PASS</span>
+          <span class="text-[var(--muted-foreground)]">6,360 / 6,360</span>
+        </div>
+      </div>
+
+      <!-- Mark-to-Market Ticker Strip -->
+      <div class="border-t border-[var(--card-border)] bg-[var(--background)]">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-5 overflow-x-auto whitespace-nowrap text-xs font-mono tabular-nums" id="tickerStrip"></div>
+      </div>
+    </header>
+
+    <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4 flex-1 space-y-4">
+
+      <!-- VIEW 1: DESK OVERVIEW -->
+      <section id="view-desk" class="space-y-4">
+        <!-- Asymmetric Split: Left Chart Desk (8 cols) + Right Ledger (4 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 border border-[var(--border)] rounded-md bg-[var(--card)] overflow-hidden">
+
+          <!-- Left: Cumulative NAV + Underwater Drawdown -->
+          <div class="lg:col-span-8 p-4 border-b lg:border-b-0 lg:border-r border-[var(--border)] space-y-3 min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+                  Indexed Sleeve Performance (D0 = 100.00)
+                </div>
+                <div id="chartHud" class="text-xs font-mono tabular-nums pt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span class="text-[var(--muted-foreground)]">D503 Close:</span>
+                  <span class="text-[var(--chart-1)] font-semibold">CONS 117.13</span>
+                  <span class="text-[var(--chart-2)] font-semibold">BAL 115.09</span>
+                  <span class="text-[var(--chart-3)] font-semibold">GRO 114.91</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button data-sleeve="all" class="sleeve-toggle px-2 py-1 text-xs font-mono rounded border border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)]">ALL</button>
+                <button data-sleeve="conservative" class="sleeve-toggle px-2 py-1 text-xs font-mono rounded border border-[var(--border)] text-[var(--muted-foreground)]">CONS</button>
+                <button data-sleeve="balanced" class="sleeve-toggle px-2 py-1 text-xs font-mono rounded border border-[var(--border)] text-[var(--muted-foreground)]">BAL</button>
+                <button data-sleeve="growth" class="sleeve-toggle px-2 py-1 text-xs font-mono rounded border border-[var(--border)] text-[var(--muted-foreground)]">GRO</button>
+              </div>
+            </div>
+
+            <!-- Interactive NAV SVG -->
+            <div class="w-full overflow-x-auto">
+              <div id="navChartWrap" class="min-w-[540px]"></div>
+            </div>
+
+            <!-- Synced Underwater Drawdown -->
+            <div class="pt-2 border-t border-[var(--card-border)] space-y-1">
+              <div class="flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
+                <span>UNDERWATER DRAWDOWN (%)</span>
+                <span id="ddHud" class="tabular-nums">Max DD · CONS -7.86% · BAL -6.79% · GRO -7.98%</span>
+              </div>
+              <div class="w-full overflow-x-auto">
+                <div id="ddChartWrap" class="min-w-[540px]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Book Ledger & Sleeve Matrix -->
+          <div class="lg:col-span-4 flex flex-col divide-y divide-[var(--border)] min-w-0">
+            <div class="p-4 space-y-2">
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Aggregate Book</div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-2xl font-semibold font-mono tabular-nums">$51,436,227.80</span>
+                <span class="text-xs font-mono tabular-nums text-[var(--success)]">+15.60%</span>
+              </div>
+              <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 pt-2 text-xs font-mono tabular-nums border-t border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">Opening AUM</div>
+                <div class="text-right">$44,493,707.76</div>
+                <div class="text-[var(--muted-foreground)]">Net P&amp;L</div>
+                <div class="text-right text-[var(--success)]">+$6,942,520.04</div>
+                <div class="text-[var(--muted-foreground)]">Mean Return</div>
+                <div class="text-right">15.73%</div>
+                <div class="text-[var(--muted-foreground)]">Mean Ann. Vol</div>
+                <div class="text-right">6.81%</div>
+                <div class="text-[var(--muted-foreground)]">Return / Vol</div>
+                <div class="text-right">2.31x</div>
+                <div class="text-[var(--muted-foreground)]">Breaches / Rejects</div>
+                <div class="text-right text-[var(--success)]">0 / 0</div>
+              </div>
+            </div>
+
+            <!-- Sleeve Allocation Inspector -->
+            <div class="p-4 space-y-3 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Ending Sleeve Mix</span>
+                <span id="allocSleeveLabel" class="text-xs font-mono text-[var(--foreground)] capitalize">conservative</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1 text-xs font-mono">
+                <button data-alloc="conservative" class="alloc-btn py-1 px-2 rounded border border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)] text-center">CONS (17)</button>
+                <button data-alloc="balanced" class="alloc-btn py-1 px-2 rounded border border-[var(--border)] text-[var(--muted-foreground)] text-center">BAL (17)</button>
+                <button data-alloc="growth" class="alloc-btn py-1 px-2 rounded border border-[var(--border)] text-[var(--muted-foreground)] text-center">GRO (16)</button>
+              </div>
+              <!-- Stacked Proportion Strip -->
+              <div id="allocBar" class="w-full h-3 rounded-sm overflow-hidden flex bg-[var(--secondary)]"></div>
+              <div id="allocList" class="space-y-1.5 text-xs font-mono tabular-nums pt-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Sleeve Comparison Table + Top Movers -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 border border-[var(--border)] rounded-md bg-[var(--card)] p-4 space-y-3 overflow-x-auto">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Mandate Cohort Summary</div>
+            <table class="w-full text-left border-collapse text-xs font-mono tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-3 font-medium">Profile</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Tier Cap</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Accts</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Initial AUM</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Closing AUM</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Return</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Vol</th>
+                  <th class="py-1.5 pl-2 font-medium text-right">Max DD</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--chart-1)]">Conservative</td>
+                  <td class="py-2 px-2 text-right">Tier 2</td>
+                  <td class="py-2 px-2 text-right">17</td>
+                  <td class="py-2 px-2 text-right">$12.77M</td>
+                  <td class="py-2 px-2 text-right">$14.96M</td>
+                  <td class="py-2 px-2 text-right text-[var(--success)]">+17.13%</td>
+                  <td class="py-2 px-2 text-right">7.20%</td>
+                  <td class="py-2 pl-2 text-right">-7.86%</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--chart-2)]">Balanced</td>
+                  <td class="py-2 px-2 text-right">Tier 3</td>
+                  <td class="py-2 px-2 text-right">17</td>
+                  <td class="py-2 px-2 text-right">$13.81M</td>
+                  <td class="py-2 px-2 text-right">$15.89M</td>
+                  <td class="py-2 px-2 text-right text-[var(--success)]">+15.09%</td>
+                  <td class="py-2 px-2 text-right">6.62%</td>
+                  <td class="py-2 pl-2 text-right">-6.79%</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--chart-3)]">Growth</td>
+                  <td class="py-2 px-2 text-right">Tier 4</td>
+                  <td class="py-2 px-2 text-right">16</td>
+                  <td class="py-2 px-2 text-right">$17.91M</td>
+                  <td class="py-2 px-2 text-right">$20.58M</td>
+                  <td class="py-2 px-2 text-right text-[var(--success)]">+14.91%</td>
+                  <td class="py-2 px-2 text-right">6.60%</td>
+                  <td class="py-2 pl-2 text-right">-7.98%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-5 border border-[var(--border)] rounded-md bg-[var(--card)] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Largest Dollar Gains</span>
+              <button id="jumpMandates" class="text-xs font-mono text-[var(--link)] hover:underline">Open Book &rarr;</button>
+            </div>
+            <div id="topMovers" class="space-y-2 text-xs font-mono tabular-nums"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MANDATE BOOK (Master-Detail Ledger) -->
+      <section id="view-mandates" class="hidden grid grid-cols-1 lg:grid-cols-12 border border-[var(--border)] rounded-md bg-[var(--card)] overflow-hidden">
+        <!-- Left Master Table -->
+        <div class="lg:col-span-8 p-4 border-b lg:border-b-0 lg:border-r border-[var(--border)] space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="accountSearch" type="text" placeholder="Filter ID (e.g. 024)..."
+                class="px-2.5 py-1 text-xs font-mono rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              <select id="profileFilter"
+                class="px-2.5 py-1 text-xs font-mono rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="all">ALL PROFILES (50)</option>
+                <option value="conservative">CONSERVATIVE (17)</option>
+                <option value="balanced">BALANCED (17)</option>
+                <option value="growth">GROWTH (16)</option>
+              </select>
+              <select id="sortSelect"
+                class="px-2.5 py-1 text-xs font-mono rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="id-asc">SORT: ID</option>
+                <option value="end-desc">SORT: CLOSING AUM</option>
+                <option value="gain-desc">SORT: NET P&amp;L</option>
+                <option value="ret-desc">SORT: RETURN %</option>
+              </select>
+            </div>
+            <span id="accountCount" class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">50 / 50</span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs font-mono tabular-nums">
+              <thead class="sticky top-0 bg-[var(--card)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <tr>
+                  <th class="py-2 pr-2 font-medium">Account</th>
+                  <th class="py-2 px-2 font-medium">Mandate</th>
+                  <th class="py-2 px-2 font-medium text-right">Opening</th>
+                  <th class="py-2 px-2 font-medium text-right">Closing</th>
+                  <th class="py-2 px-2 font-medium text-right">Net P&amp;L</th>
+                  <th class="py-2 pl-2 font-medium text-right">Ret %</th>
+                </tr>
+              </thead>
+              <tbody id="accountsBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Detail Inspector -->
+        <div id="mandateInspector" class="lg:col-span-4 p-4 space-y-4 bg-[var(--background)]/40 min-w-0"></div>
+      </section>
+
+      <!-- VIEW 3: EXECUTION & BLOTTER -->
+      <section id="view-blotter" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Rebalance Volume Timeline -->
+          <div class="lg:col-span-7 border border-[var(--border)] rounded-md bg-[var(--card)] p-4 space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">24-Session Rebalance Volume</div>
+                <div id="timelineHud" class="text-xs font-mono text-[var(--foreground)] pt-0.5 tabular-nums">
+                  Sessions 0–42: 20% turnover phase-in · Sessions 63–483: two-way rebalance
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-mono">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-1)] inline-block"></span>BUY</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-2)] inline-block"></span>SELL</span>
+              </div>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <div id="timelineChartWrap" class="min-w-[540px]"></div>
+            </div>
+          </div>
+
+          <!-- Asset Turnover Breakdown -->
+          <div class="lg:col-span-5 border border-[var(--border)] rounded-md bg-[var(--card)] p-4 space-y-3 overflow-x-auto">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Executed Volume by Instrument ($52.17M Gross)</div>
+            <table class="w-full text-left border-collapse text-xs font-mono tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2 font-medium">Sym</th>
+                  <th class="py-1.5 px-2 font-medium text-right">End Px</th>
+                  <th class="py-1.5 px-2 font-medium text-right">B / S</th>
+                  <th class="py-1.5 pl-2 font-medium text-right">Notional</th>
+                </tr>
+              </thead>
+              <tbody id="assetVolBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sample Fill Blotter -->
+        <div class="border border-[var(--border)] rounded-md bg-[var(--card)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+              Audit Fill Tape (Opening Session D0 &amp; Closing Rebalance D483 Sample · 6,360 Total Fills)
+            </div>
+            <div class="flex items-center gap-1 text-xs font-mono">
+              <button data-tape="all" class="tape-btn px-2 py-0.5 rounded border border-[var(--primary)] bg-[var(--secondary)]">ALL</button>
+              <button data-tape="0" class="tape-btn px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">D0</button>
+              <button data-tape="483" class="tape-btn px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">D483</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs font-mono tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2 font-medium">Day</th>
+                  <th class="py-1.5 px-2 font-medium">Order ID</th>
+                  <th class="py-1.5 px-2 font-medium">Account</th>
+                  <th class="py-1.5 px-2 font-medium">Side</th>
+                  <th class="py-1.5 px-2 font-medium">Sym</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Qty</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Fill Px</th>
+                  <th class="py-1.5 px-2 font-medium text-right">Notional</th>
+                  <th class="py-1.5 pl-2 font-medium text-right">Gate</th>
+                </tr>
+              </thead>
+              <tbody id="blotterBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: COMPLIANCE GATE -->
+      <section id="view-policy" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="policyGrid"></div>
+        <div class="border border-[var(--border)] rounded-md bg-[var(--card)] p-4 flex flex-col sm:flex-row sm:items-center gap-4 text-xs font-mono">
+          <div class="w-12 h-12 rounded-md border border-[var(--border)] bg-[var(--background)] flex items-center justify-center shrink-0">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 3.5L30.5 8.5V17.2C30.5 24.6 25.1 30.2 18 32.5C10.9 30.2 5.5 24.6 5.5 17.2V8.5L18 3.5Z"
+                    stroke="var(--primary)" stroke-width="1.8" fill="var(--secondary)" fill-opacity="0.55" />
+              <path d="M11.5 21.5L15.8 13.5L19.2 18.2L24.5 12.2"
+                    stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24.5" cy="12.2" r="1.8" fill="var(--success)" />
+            </svg>
+          </div>
+          <div class="space-y-1.5 min-w-0">
+            <div class="uppercase tracking-wider text-[var(--muted-foreground)]">AegisPM Execution Boundary Architecture</div>
+            <p class="text-[var(--foreground)] font-sans leading-relaxed">
+              Every proposed rebalance order passes through <code class="font-mono px-1 py-0.5 rounded bg-[var(--secondary)]">ComplianceAgent.validate()</code> before reaching <code class="font-mono px-1 py-0.5 rounded bg-[var(--secondary)]">ExecutionAgent.execute()</code>. In this 504-session run across 50 mandates, all 6,360 proposed orders satisfied suitability, cash reserve, asset/sector concentration, liquidity, and order-idempotency invariants with 0 rejections and 0 breaches.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const SIM = {
+      nav: {
+        conservative: [[0,100.0],[4,100.066],[8,100.012],[12,99.543],[16,99.932],[20,99.927],[24,100.458],[28,101.328],[32,100.928],[36,101.339],[40,101.54],[44,101.102],[48,102.131],[52,101.613],[56,101.743],[60,100.919],[64,101.009],[68,99.279],[72,99.339],[76,99.052],[80,98.299],[84,97.181],[88,98.259],[92,96.729],[96,96.18],[100,97.142],[104,95.509],[108,96.319],[112,95.585],[116,97.318],[120,97.373],[124,95.62],[128,95.691],[132,95.318],[136,94.345],[140,94.976],[144,95.895],[148,95.216],[152,94.72],[156,96.212],[160,96.935],[164,97.402],[168,99.377],[172,99.463],[176,99.82],[180,97.815],[184,98.966],[188,99.476],[192,97.925],[196,99.851],[200,100.439],[204,101.073],[208,101.167],[212,101.494],[216,102.776],[220,103.039],[224,102.76],[228,101.799],[232,101.089],[236,101.026],[240,102.051],[244,103.557],[248,104.376],[252,104.088],[256,104.103],[260,103.148],[264,102.545],[268,103.192],[272,103.176],[276,103.927],[280,103.198],[284,104.734],[288,105.091],[292,105.679],[296,106.171],[300,107.416],[304,107.043],[308,108.396],[312,109.195],[316,111.883],[320,112.401],[324,110.71],[328,110.983],[332,111.192],[336,112.303],[340,113.584],[344,112.178],[348,111.523],[352,111.513],[356,112.946],[360,114.474],[364,113.998],[368,113.751],[372,116.1],[376,115.501],[380,115.29],[384,116.565],[388,115.69],[392,115.263],[396,114.962],[400,114.091],[404,115.408],[408,115.022],[412,113.382],[416,113.431],[420,113.22],[424,111.244],[428,112.448],[432,110.56],[436,110.325],[440,111.835],[444,112.417],[448,110.857],[452,111.008],[456,111.134],[460,111.571],[464,113.691],[468,113.666],[472,114.385],[476,115.458],[480,117.34],[484,117.663],[488,119.066],[492,118.47],[496,118.946],[500,117.814],[503,117.134]],
+        balanced: [[0,100.0],[4,99.988],[8,99.999],[12,99.746],[16,100.193],[20,100.362],[24,101.286],[28,102.341],[32,101.693],[36,102.033],[40,102.264],[44,101.73],[48,103.079],[52,102.264],[56,102.71],[60,102.472],[64,102.275],[68,101.373],[72,101.713],[76,101.707],[80,101.09],[84,100.361],[88,100.603],[92,98.677],[96,98.559],[100,100.152],[104,98.553],[108,98.527],[112,98.493],[116,100.231],[120,100.205],[124,98.331],[128,98.346],[132,98.298],[136,96.809],[140,96.969],[144,97.186],[148,96.889],[152,96.195],[156,97.258],[160,96.888],[164,96.085],[168,97.259],[172,97.729],[176,98.322],[180,96.852],[184,98.073],[188,98.879],[192,97.414],[196,98.659],[200,99.033],[204,99.73],[208,99.927],[212,100.637],[216,101.463],[220,102.08],[224,102.322],[228,102.313],[232,102.139],[236,102.628],[240,103.171],[244,104.486],[248,105.733],[252,105.415],[256,105.997],[260,105.374],[264,104.991],[268,105.189],[272,105.364],[276,106.326],[280,104.786],[284,105.729],[288,106.472],[292,106.924],[296,107.163],[300,107.896],[304,106.959],[308,108.262],[312,108.829],[316,110.651],[320,110.654],[324,109.468],[328,110.239],[332,111.54],[336,112.319],[340,113.577],[344,110.939],[348,111.027],[352,111.164],[356,112.733],[360,112.993],[364,112.437],[368,113.053],[372,114.003],[376,113.561],[380,113.981],[384,114.651],[388,114.386],[392,113.89],[396,113.607],[400,112.711],[404,112.909],[408,112.198],[412,111.22],[416,111.679],[420,111.275],[424,109.552],[428,110.892],[432,109.112],[436,109.264],[440,110.083],[444,110.569],[448,109.693],[452,109.569],[456,110.438],[460,110.64],[464,112.181],[468,111.569],[472,112.9],[476,113.508],[480,114.842],[484,115.404],[488,116.724],[492,114.718],[496,115.804],[500,115.183],[503,115.085]],
+        growth: [[0,100.0],[4,99.999],[8,100.078],[12,99.962],[16,100.502],[20,100.725],[24,101.516],[28,102.437],[32,101.819],[36,101.958],[40,102.106],[44,101.51],[48,102.386],[52,101.352],[56,101.838],[60,101.772],[64,101.387],[68,100.55],[72,100.916],[76,100.923],[80,100.385],[84,99.61],[88,99.678],[92,97.809],[96,97.469],[100,98.969],[104,97.476],[108,97.094],[112,97.115],[116,98.693],[120,98.354],[124,96.597],[128,96.603],[132,96.497],[136,94.939],[140,95.013],[144,95.325],[148,95.021],[152,94.264],[156,95.258],[160,95.135],[164,94.514],[168,95.52],[172,96.171],[176,96.804],[180,95.35],[184,96.397],[188,97.006],[192,95.471],[196,96.601],[200,96.809],[204,97.507],[208,97.848],[212,98.434],[216,99.3],[220,99.697],[224,99.922],[228,100.028],[232,100.043],[236,100.632],[240,101.347],[244,102.615],[248,104.005],[252,103.991],[256,104.548],[260,104.284],[264,104.193],[268,104.882],[272,104.892],[276,106.083],[280,104.387],[284,105.425],[288,105.964],[292,106.407],[296,106.489],[300,107.278],[304,106.146],[308,107.29],[312,107.572],[316,109.571],[320,109.531],[324,108.187],[328,108.881],[332,110.313],[336,110.987],[340,112.147],[344,109.656],[348,109.616],[352,109.793],[356,111.257],[360,111.547],[364,111.12],[368,111.349],[372,112.576],[376,112.11],[380,112.714],[384,113.284],[388,112.885],[392,112.338],[396,112.184],[400,111.609],[404,111.769],[408,111.447],[412,110.373],[416,110.731],[420,110.188],[424,108.456],[428,109.714],[432,108.084],[436,108.417],[440,109.353],[444,109.949],[448,109.321],[452,109.226],[456,110.076],[460,110.241],[464,112.021],[468,111.349],[472,112.653],[476,113.171],[480,114.473],[484,114.805],[488,116.318],[492,114.548],[496,115.679],[500,115.099],[503,114.912]]
+      },
+      dd: {
+        conservative: [[0,0],[4,-0.047],[8,-0.12],[12,-0.588],[16,-0.199],[20,-0.205],[24,-0.217],[28,0],[32,-0.395],[36,0],[40,-0.255],[44,-0.686],[48,0],[52,-0.507],[56,-0.379],[60,-1.186],[64,-1.098],[68,-2.792],[72,-2.733],[76,-3.015],[80,-3.752],[84,-4.846],[88,-3.791],[92,-5.289],[96,-5.826],[100,-4.885],[104,-6.484],[108,-5.69],[112,-6.409],[116,-4.712],[120,-4.658],[124,-6.375],[128,-6.305],[132,-6.67],[136,-7.623],[140,-7.005],[144,-6.106],[148,-6.77],[152,-7.256],[156,-5.796],[160,-5.087],[164,-4.63],[168,-2.696],[172,-2.612],[176,-2.263],[180,-4.225],[184,-3.099],[188,-2.599],[192,-4.118],[196,-2.232],[200,-1.656],[204,-1.035],[208,-0.943],[212,-0.623],[216,-0.162],[220,-0.248],[224,-1.221],[228,-2.145],[232,-2.827],[236,-2.888],[240,-1.902],[244,-0.455],[248,0],[252,-0.275],[256,-0.44],[260,-1.353],[264,-1.93],[268,-1.312],[272,-1.326],[276,-0.609],[280,-1.306],[284,0],[288,-0.452],[292,-0.042],[296,0],[300,0],[304,-0.859],[308,0],[312,0],[316,0],[320,0],[324,-1.504],[328,-1.261],[332,-1.075],[336,-0.087],[340,0],[344,-1.427],[348,-2.003],[352,-2.012],[356,-0.752],[360,0],[364,-0.415],[368,-0.631],[372,0],[376,-0.711],[380,-0.892],[384,-0.142],[388,-0.891],[392,-1.257],[396,-1.515],[400,-2.26],[404,-1.132],[408,-1.463],[412,-2.868],[416,-2.826],[420,-3.007],[424,-4.7],[428,-3.668],[432,-5.286],[436,-5.487],[440,-4.194],[444,-3.695],[448,-5.031],[452,-4.902],[456,-4.794],[460,-4.419],[464,-2.603],[468,-2.624],[472,-2.009],[476,-1.09],[480,0],[484,0],[488,0],[492,-1.164],[496,-0.767],[500,-1.712],[503,-2.279]],
+        balanced: [[0,0],[4,-0.064],[8,-0.054],[12,-0.41],[16,-0.1],[20,-0.185],[24,-0.282],[28,0],[32,-0.633],[36,-0.301],[40,-0.075],[44,-0.598],[48,0],[52,-0.79],[56,-0.358],[60,-0.589],[64,-0.78],[68,-1.655],[72,-1.325],[76,-1.331],[80,-1.93],[84,-2.637],[88,-2.403],[92,-4.271],[96,-4.385],[100,-2.84],[104,-4.391],[108,-4.416],[112,-4.449],[116,-2.763],[120,-2.788],[124,-4.606],[128,-4.592],[132,-4.638],[136,-6.083],[140,-5.928],[144,-5.717],[148,-6.005],[152,-6.678],[156,-5.648],[160,-6.006],[164,-6.786],[168,-5.646],[172,-5.19],[176,-4.615],[180,-6.041],[184,-4.856],[188,-4.075],[192,-5.496],[196,-4.288],[200,-3.925],[204,-3.249],[208,-3.058],[212,-2.369],[216,-1.568],[220,-0.969],[224,-0.863],[228,-0.871],[232,-1.04],[236,-0.565],[240,-0.04],[244,0],[248,0],[252,-0.301],[256,-0.154],[260,-0.741],[264,-1.102],[268,-0.915],[272,-0.751],[276,-0.076],[280,-1.523],[284,-0.636],[288,-0.189],[292,-0.045],[296,0],[300,0],[304,-1.185],[308,0],[312,0],[316,0],[320,-0.379],[324,-1.447],[328,-0.753],[332,-0.196],[336,0],[340,0],[344,-2.323],[348,-2.245],[352,-2.125],[356,-0.743],[360,-0.515],[364,-1.004],[368,-0.462],[372,0],[376,-0.671],[380,-0.304],[384,-0.537],[388,-0.766],[392,-1.196],[396,-1.442],[400,-2.219],[404,-2.048],[408,-2.664],[412,-3.513],[416,-3.115],[420,-3.465],[424,-4.96],[428,-3.797],[432,-5.342],[436,-5.21],[440,-4.499],[444,-4.078],[448,-4.838],[452,-4.946],[456,-4.192],[460,-4.016],[464,-2.679],[468,-3.211],[472,-2.056],[476,-1.528],[480,-0.371],[484,0],[488,0],[492,-1.719],[496,-0.788],[500,-1.32],[503,-1.404]],
+        growth: [[0,0],[4,-0.044],[8,0],[12,-0.306],[16,-0.057],[20,-0.14],[24,-0.385],[28,0],[32,-0.603],[36,-0.468],[40,-0.323],[44,-0.905],[48,-0.05],[52,-1.059],[56,-0.585],[60,-0.65],[64,-1.025],[68,-1.842],[72,-1.485],[76,-1.478],[80,-2.004],[84,-2.76],[88,-2.694],[92,-4.518],[96,-4.85],[100,-3.385],[104,-4.843],[108,-5.216],[112,-5.195],[116,-3.655],[120,-3.986],[124,-5.701],[128,-5.696],[132,-5.799],[136,-7.319],[140,-7.247],[144,-6.943],[148,-7.24],[152,-7.979],[156,-7.009],[160,-7.129],[164,-7.734],[168,-6.753],[172,-6.117],[176,-5.499],[180,-6.919],[184,-5.896],[188,-5.302],[192,-6.801],[196,-5.697],[200,-5.494],[204,-4.813],[208,-4.48],[212,-3.908],[216,-3.063],[220,-2.675],[224,-2.456],[228,-2.352],[232,-2.337],[236,-1.762],[240,-1.064],[244,0],[248,0],[252,-0.013],[256,-0.077],[260,-0.329],[264,-0.479],[268,0],[272,-0.284],[276,0],[280,-1.599],[284,-0.62],[288,-0.213],[292,-0.045],[296,0],[300,0],[304,-1.313],[308,-0.25],[312,0],[316,0],[320,-0.26],[324,-1.483],[328,-0.852],[332,-0.091],[336,0],[340,0],[344,-2.22],[348,-2.256],[352,-2.098],[356,-0.793],[360,-0.534],[364,-0.916],[368,-0.711],[372,0],[376,-0.75],[380,-0.215],[384,-0.578],[388,-0.929],[392,-1.408],[396,-1.543],[400,-2.049],[404,-1.908],[408,-2.19],[412,-3.133],[416,-2.819],[420,-3.295],[424,-4.816],[428,-3.712],[432,-5.142],[436,-4.85],[440,-4.028],[444,-3.505],[448,-4.057],[452,-4.139],[456,-3.394],[460,-3.248],[464,-1.687],[468,-2.276],[472,-1.132],[476,-0.678],[480,0],[484,0],[488,0],[492,-1.534],[496,-0.561],[500,-1.06],[503,-1.22]]
+      },
+      allocs: {
+        conservative: { GOLD: 29.41, CASH: 24.95, CORP: 22.97, GOVT: 22.66 },
+        balanced: { CORP: 22.93, GOVT: 22.62, CASH: 19.92, NIFTY: 10.21, REIT: 8.77, INTL: 8.32, GOLD: 7.23 },
+        growth: { CORP: 22.85, GOVT: 22.54, CASH: 19.85, NIFTY: 8.81, REIT: 7.57, INTL: 7.18, GOLD: 6.24, SMALL: 4.98 }
+      },
+      assets: [
+        { symbol: "NIFTY", name: "Large Cap Equity", sector: "Equity", tier: 3, liq: 0.99, endPx: 134.91, buys: 462, sells: 330, notional: 5494238.77 },
+        { symbol: "GOLD", name: "Gold", sector: "Commodities", tier: 2, liq: 0.88, endPx: 126.61, buys: 666, sells: 534, notional: 9655503.66 },
+        { symbol: "CORP", name: "Investment Grade Credit", sector: "Fixed Income", tier: 2, liq: 0.92, endPx: 126.09, buys: 550, sells: 650, notional: 13457427.69 },
+        { symbol: "GOVT", name: "Government Bond", sector: "Fixed Income", tier: 1, liq: 0.99, endPx: 117.38, buys: 668, sells: 532, notional: 12393560.19 },
+        { symbol: "CASH", name: "Cash Equivalent", sector: "Cash", tier: 1, liq: 1.00, endPx: 116.44, buys: 0, sells: 0, notional: 0 },
+        { symbol: "SMALL", name: "Small Cap Equity", sector: "Equity", tier: 4, liq: 0.72, endPx: 115.94, buys: 240, sells: 144, notional: 2066756.81 },
+        { symbol: "INTL", name: "Global Equity", sector: "Equity", tier: 3, liq: 0.85, endPx: 105.46, buys: 512, sells: 280, notional: 3903505.52 },
+        { symbol: "REIT", name: "Listed Real Estate", sector: "Real Estate", tier: 3, liq: 0.78, endPx: 101.22, buys: 495, sells: 297, notional: 5201864.83 }
+      ],
+      timeline: [
+        { day: 0, buys: 13992944, sells: 0 }, { day: 21, buys: 12288093, sells: 0 }, { day: 42, buys: 8322219, sells: 0 },
+        { day: 63, buys: 657460, sells: 483037 }, { day: 84, buys: 586456, sells: 313040 }, { day: 105, buys: 508623, sells: 364376 },
+        { day: 126, buys: 225769, sells: 173785 }, { day: 147, buys: 463157, sells: 381420 }, { day: 168, buys: 552240, sells: 667852 },
+        { day: 189, buys: 305097, sells: 418518 }, { day: 210, buys: 78694, sells: 197323 }, { day: 231, buys: 284674, sells: 433486 },
+        { day: 252, buys: 242450, sells: 541000 }, { day: 273, buys: 599483, sells: 602729 }, { day: 294, buys: 389799, sells: 542081 },
+        { day: 315, buys: 329045, sells: 699994 }, { day: 336, buys: 346875, sells: 523913 }, { day: 357, buys: 355161, sells: 467834 },
+        { day: 378, buys: 485529, sells: 573294 }, { day: 399, buys: 544275, sells: 460578 }, { day: 420, buys: 574780, sells: 429886 },
+        { day: 441, buys: 227537, sells: 135208 }, { day: 462, buys: 227567, sells: 390517 }, { day: 483, buys: 253587, sells: 531473 }
+      ],
+      fills: [
+        { day: 0, account_id: "CLIENT-001", order_id: "CLIENT-001-0-CORP-BUY", symbol: "CORP", side: "BUY", qty: 1087.10, px: 99.9932, notional: 108703.00 },
+        { day: 0, account_id: "CLIENT-001", order_id: "CLIENT-001-0-GOLD-BUY", symbol: "GOLD", side: "BUY", qty: 1440.41, px: 100.6345, notional: 144954.72 },
+        { day: 0, account_id: "CLIENT-001", order_id: "CLIENT-001-0-GOVT-BUY", symbol: "GOVT", side: "BUY", qty: 1087.12, px: 99.9705, notional: 108680.19 },
+        { day: 0, account_id: "CLIENT-002", order_id: "CLIENT-002-0-CORP-BUY", symbol: "CORP", side: "BUY", qty: 1254.14, px: 99.9932, notional: 125405.24 },
+        { day: 0, account_id: "CLIENT-002", order_id: "CLIENT-002-0-INTL-BUY", symbol: "INTL", side: "BUY", qty: 443.74, px: 98.4137, notional: 43669.81 },
+        { day: 0, account_id: "CLIENT-002", order_id: "CLIENT-002-0-NIFTY-BUY", symbol: "NIFTY", side: "BUY", qty: 589.95, px: 99.9037, notional: 58938.10 },
+        { day: 0, account_id: "CLIENT-002", order_id: "CLIENT-002-0-REIT-BUY", symbol: "REIT", side: "BUY", qty: 514.03, px: 99.8317, notional: 51316.41 },
+        { day: 0, account_id: "CLIENT-003", order_id: "CLIENT-003-0-SMALL-BUY", symbol: "SMALL", side: "BUY", qty: 191.09, px: 100.6278, notional: 19228.98 },
+        { day: 483, account_id: "CLIENT-048", order_id: "CLIENT-048-483-NIFTY-BUY", symbol: "NIFTY", side: "BUY", qty: 0.44, px: 139.2978, notional: 61.64 },
+        { day: 483, account_id: "CLIENT-048", order_id: "CLIENT-048-483-REIT-BUY", symbol: "REIT", side: "BUY", qty: 22.53, px: 105.9333, notional: 2386.28 },
+        { day: 483, account_id: "CLIENT-048", order_id: "CLIENT-048-483-SMALL-BUY", symbol: "SMALL", side: "BUY", qty: 15.73, px: 108.3765, notional: 1704.92 },
+        { day: 483, account_id: "CLIENT-049", order_id: "CLIENT-049-483-CORP-SELL", symbol: "CORP", side: "SELL", qty: 45.86, px: 123.1458, notional: 5647.77 },
+        { day: 483, account_id: "CLIENT-049", order_id: "CLIENT-049-483-GOLD-SELL", symbol: "GOLD", side: "SELL", qty: 44.77, px: 128.7589, notional: 5764.90 },
+        { day: 483, account_id: "CLIENT-049", order_id: "CLIENT-049-483-GOVT-BUY", symbol: "GOVT", side: "BUY", qty: 0.22, px: 116.3741, notional: 25.38 },
+        { day: 483, account_id: "CLIENT-050", order_id: "CLIENT-050-483-CORP-SELL", symbol: "CORP", side: "SELL", qty: 82.30, px: 123.1458, notional: 10134.38 },
+        { day: 483, account_id: "CLIENT-050", order_id: "CLIENT-050-483-GOLD-SELL", symbol: "GOLD", side: "SELL", qty: 21.57, px: 128.7589, notional: 2777.56 },
+        { day: 483, account_id: "CLIENT-050", order_id: "CLIENT-050-483-GOVT-SELL", symbol: "GOVT", side: "SELL", qty: 25.51, px: 116.2508, notional: 2966.03 },
+        { day: 483, account_id: "CLIENT-050", order_id: "CLIENT-050-483-INTL-SELL", symbol: "INTL", side: "SELL", qty: 38.75, px: 98.8552, notional: 3830.79 },
+        { day: 483, account_id: "CLIENT-050", order_id: "CLIENT-050-483-NIFTY-BUY", symbol: "NIFTY", side: "BUY", qty: 6.01, px: 139.2978, notional: 837.09 },
+        { day: 483, account_id: "CLIENT-050", order_id: "CLIENT-050-483-REIT-BUY", symbol: "REIT", side: "BUY", qty: 94.73, px: 105.9333, notional: 10035.08 }
+      ],
+      accounts: [
+        { id: "CLIENT-001", profile: "conservative", initial: 1206918.03, ending: 1413705.52, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-002", profile: "balanced", initial: 1392361.26, ending: 1602400.29, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-003", profile: "growth", initial: 1025402.50, ending: 1178310.49, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-004", profile: "conservative", initial: 1023464.23, ending: 1198819.63, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-005", profile: "balanced", initial: 756126.45, ending: 870188.86, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-006", profile: "growth", initial: 1683999.82, ending: 1935117.82, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-007", profile: "conservative", initial: 597605.51, ending: 699996.35, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-008", profile: "balanced", initial: 286109.41, ending: 329269.30, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-009", profile: "growth", initial: 426319.12, ending: 489891.82, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-010", profile: "conservative", initial: 1159272.92, ending: 1357897.12, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-011", profile: "balanced", initial: 1750029.49, ending: 2014023.12, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-012", profile: "growth", initial: 1120559.06, ending: 1287656.79, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-013", profile: "conservative", initial: 173980.69, ending: 203789.70, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-014", profile: "balanced", initial: 574442.22, ending: 661097.38, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-015", profile: "growth", initial: 289094.33, ending: 332204.07, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-016", profile: "conservative", initial: 698145.27, ending: 817762.09, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-017", profile: "balanced", initial: 725093.04, ending: 834474.03, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-018", profile: "growth", initial: 1821811.31, ending: 2093479.76, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-019", profile: "conservative", initial: 1018964.72, ending: 1193549.20, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-020", profile: "balanced", initial: 1655502.26, ending: 1905236.38, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-021", profile: "growth", initial: 1629445.92, ending: 1872428.84, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-022", profile: "conservative", initial: 327529.27, ending: 383646.54, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-023", profile: "balanced", initial: 355527.16, ending: 409158.77, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-024", profile: "growth", initial: 1889726.12, ending: 2171522.02, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-025", profile: "conservative", initial: 109028.15, ending: 127708.51, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-026", profile: "balanced", initial: 938215.30, ending: 1079745.99, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-027", profile: "growth", initial: 1614328.59, ending: 1855057.22, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-028", profile: "conservative", initial: 559636.05, ending: 655521.38, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-029", profile: "balanced", initial: 1543446.75, ending: 1776277.18, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-030", profile: "growth", initial: 1777630.03, ending: 2042710.17, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-031", profile: "conservative", initial: 1698464.42, ending: 1989471.07, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-032", profile: "balanced", initial: 660236.99, ending: 759834.38, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-033", profile: "growth", initial: 609645.80, ending: 700556.16, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-034", profile: "conservative", initial: 763165.29, ending: 893922.33, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-035", profile: "balanced", initial: 158472.01, ending: 182377.67, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-036", profile: "growth", initial: 141551.33, ending: 162659.46, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-037", profile: "conservative", initial: 548330.69, ending: 642279.01, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-038", profile: "balanced", initial: 453142.68, ending: 521499.69, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-039", profile: "growth", initial: 1501137.41, ending: 1724986.98, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-040", profile: "conservative", initial: 736268.58, ending: 862417.26, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-041", profile: "balanced", initial: 204869.16, ending: 235773.88, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-042", profile: "growth", initial: 675808.38, ending: 776584.90, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-043", profile: "conservative", initial: 337742.50, ending: 395609.66, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-044", profile: "balanced", initial: 142817.95, ending: 164362.18, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-045", profile: "growth", initial: 1240092.98, ending: 1425015.61, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-046", profile: "conservative", initial: 557841.47, ending: 653419.32, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-047", profile: "balanced", initial: 608849.97, ending: 700695.58, ret: 0.150851, vol: 0.066205, dd: 0.067856 },
+        { id: "CLIENT-048", profile: "growth", initial: 465520.67, ending: 534939.10, ret: 0.149120, vol: 0.066049, dd: 0.079790 },
+        { id: "CLIENT-049", profile: "conservative", initial: 1254809.62, ending: 1469802.62, ret: 0.171335, vol: 0.072026, dd: 0.078577 },
+        { id: "CLIENT-050", profile: "balanced", initial: 1605224.88, ending: 1847374.60, ret: 0.150851, vol: 0.066205, dd: 0.067856 }
+      ]
+    };
+
+    const CHART_COLORS = {
+      conservative: "var(--chart-1)",
+      balanced: "var(--chart-2)",
+      growth: "var(--chart-3)",
+      GOLD: "var(--chart-4)",
+      CORP: "var(--chart-1)",
+      GOVT: "var(--chart-2)",
+      CASH: "var(--muted-foreground)",
+      NIFTY: "var(--chart-3)",
+      REIT: "var(--chart-5)",
+      INTL: "var(--chart-6)",
+      SMALL: "var(--warning)"
+    };
+
+    const fmt$ = (v) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtK = (v) => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : "$" + (v / 1e3).toFixed(0) + "K";
+
+    // Ticker Strip
+    document.getElementById("tickerStrip").innerHTML = SIM.assets.map((a) => {
+      const chg = a.endPx - 100;
+      return `<span class="inline-flex items-center gap-1.5">
+        <span class="font-semibold text-[var(--foreground)]">${a.symbol}</span>
+        <span class="text-[var(--muted-foreground)]">${a.endPx.toFixed(2)}</span>
+        <span class="text-[var(--success)]">+${chg.toFixed(2)}%</span>
+      </span>`;
+    }).join('<span class="text-[var(--border)]">|</span>');
+
+    // View Switching
+    function setView(viewName) {
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        const on = b.dataset.view === viewName;
+        b.classList.toggle("bg-[var(--card)]", on);
+        b.classList.toggle("text-[var(--foreground)]", on);
+        b.classList.toggle("border-[var(--border)]", on);
+        b.classList.toggle("text-[var(--muted-foreground)]", !on);
+        b.classList.toggle("border-transparent", !on);
+      });
+      ["desk", "mandates", "blotter", "policy"].forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+    }
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+    document.getElementById("jumpMandates").addEventListener("click", () => setView("mandates"));
+
+    // Interactive Dual Chart (NAV + Underwater Drawdown with Crosshair Scrubbing)
+    let activeSleeve = "all";
+    function drawCharts(hoverIdx = null) {
+      const W = 760, H1 = 230, H2 = 95, padL = 48, padR = 14, padT = 12, padB = 22;
+      const plotW = W - padL - padR;
+      const keys = ["conservative", "balanced", "growth"];
+      const pts = SIM.nav.conservative.length;
+
+      // NAV bounds
+      const allNav = keys.flatMap((k) => SIM.nav[k].map((p) => p[1]));
+      const minY = Math.floor(Math.min(...allNav) - 1);
+      const maxY = Math.ceil(Math.max(...allNav) + 1);
+      const xAt = (i) => padL + (i / (pts - 1)) * plotW;
+      const y1At = (v) => padT + ((maxY - v) / (maxY - minY)) * (H1 - padT - padB);
+
+      let svg1 = `<svg id="navSvg" viewBox="0 0 ${W} ${H1}" class="w-full h-auto select-none cursor-crosshair">`;
+      [95, 100, 105, 110, 115, 120].forEach((val) => {
+        if (val < minY || val > maxY) return;
+        const y = y1At(val);
+        const isBase = val === 100;
+        svg1 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isBase ? 'var(--muted-foreground)' : 'var(--border)'}" stroke-dasharray="${isBase ? '4 3' : '2 3'}" stroke-opacity="${isBase ? '0.6' : '0.7'}" />`;
+        svg1 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" font-family="monospace" fill="var(--muted-foreground)">${val}</text>`;
+      });
+
+      [0, 126, 252, 378, 503].forEach((day) => {
+        const idx = SIM.nav.conservative.findIndex((p) => p[0] >= day);
+        const x = xAt(idx < 0 ? pts - 1 : idx);
+        svg1 += `<text x="${x}" y="${H1 - 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground)">D${day}</text>`;
+      });
+
+      keys.forEach((k) => {
+        const faded = activeSleeve !== "all" && activeSleeve !== k;
+        const d = SIM.nav[k].map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${y1At(p[1]).toFixed(1)}`).join(" ");
+        svg1 += `<path d="${d}" fill="none" stroke="${CHART_COLORS[k]}" stroke-width="${faded ? 1.2 : 2.2}" stroke-opacity="${faded ? 0.25 : 1}" />`;
+      });
+
+      if (hoverIdx !== null) {
+        const cx = xAt(hoverIdx);
+        svg1 += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H1 - padB}" stroke="var(--foreground)" stroke-opacity="0.45" stroke-width="1" />`;
+        keys.forEach((k) => {
+          const val = SIM.nav[k][hoverIdx][1];
+          svg1 += `<circle cx="${cx}" cy="${y1At(val)}" r="3.5" fill="${CHART_COLORS[k]}" stroke="var(--card)" stroke-width="1.5" />`;
+        });
+      }
+      svg1 += `<rect id="navOverlay" x="${padL}" y="${padT}" width="${plotW}" height="${H1 - padT - padB}" fill="transparent" /></svg>`;
+      document.getElementById("navChartWrap").innerHTML = svg1;
+
+      // Drawdown SVG
+      const y2At = (v) => 8 + ((0 - v) / 9) * (H2 - 18);
+      let svg2 = `<svg id="ddSvg" viewBox="0 0 ${W} ${H2}" class="w-full h-auto select-none cursor-crosshair">`;
+      [0, -4, -8].forEach((val) => {
+        const y = y2At(val);
+        svg2 += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="2 3" />`;
+        svg2 += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" font-family="monospace" fill="var(--muted-foreground)">${val}%</text>`;
+      });
+      keys.forEach((k) => {
+        const faded = activeSleeve !== "all" && activeSleeve !== k;
+        const d = SIM.dd[k].map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${y2At(p[1]).toFixed(1)}`).join(" ");
+        svg2 += `<path d="${d}" fill="none" stroke="${CHART_COLORS[k]}" stroke-width="${faded ? 1 : 1.7}" stroke-opacity="${faded ? 0.25 : 0.9}" />`;
+      });
+      if (hoverIdx !== null) {
+        const cx = xAt(hoverIdx);
+        svg2 += `<line x1="${cx}" y1="6" x2="${cx}" y2="${H2 - 8}" stroke="var(--foreground)" stroke-opacity="0.45" stroke-width="1" />`;
+      }
+      svg2 += `<rect id="ddOverlay" x="${padL}" y="0" width="${plotW}" height="${H2}" fill="transparent" /></svg>`;
+      document.getElementById("ddChartWrap").innerHTML = svg2;
+
+      const bindHover = (el) => {
+        el.addEventListener("mousemove", (e) => {
+          const rect = el.getBoundingClientRect();
+          const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const idx = Math.round(frac * (pts - 1));
+          const day = SIM.nav.conservative[idx][0];
+          const cN = SIM.nav.conservative[idx][1].toFixed(2);
+          const bN = SIM.nav.balanced[idx][1].toFixed(2);
+          const gN = SIM.nav.growth[idx][1].toFixed(2);
+          const cD = SIM.dd.conservative[idx][1].toFixed(2);
+          const bD = SIM.dd.balanced[idx][1].toFixed(2);
+          const gD = SIM.dd.growth[idx][1].toFixed(2);
+          document.getElementById("chartHud").innerHTML = `
+            <span class="text-[var(--foreground)] font-semibold">Session D${day}:</span>
+            <span class="text-[var(--chart-1)] font-semibold">CONS ${cN}</span>
+            <span class="text-[var(--chart-2)] font-semibold">BAL ${bN}</span>
+            <span class="text-[var(--chart-3)] font-semibold">GRO ${gN}</span>
+          `;
+          document.getElementById("ddHud").textContent = `D${day} DD · CONS ${cD}% · BAL ${bD}% · GRO ${gD}%`;
+          drawCharts(idx);
+        });
+        el.addEventListener("mouseleave", () => {
+          document.getElementById("chartHud").innerHTML = `
+            <span class="text-[var(--muted-foreground)]">D503 Close:</span>
+            <span class="text-[var(--chart-1)] font-semibold">CONS 117.13</span>
+            <span class="text-[var(--chart-2)] font-semibold">BAL 115.09</span>
+            <span class="text-[var(--chart-3)] font-semibold">GRO 114.91</span>
+          `;
+          document.getElementById("ddHud").textContent = "Max DD · CONS -7.86% · BAL -6.79% · GRO -7.98%";
+          drawCharts(null);
+        });
+      };
+      bindHover(document.getElementById("navOverlay"));
+      bindHover(document.getElementById("ddOverlay"));
+    }
+
+    document.querySelectorAll(".sleeve-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSleeve = btn.dataset.sleeve;
+        document.querySelectorAll(".sleeve-toggle").forEach((b) => {
+          const on = b.dataset.sleeve === activeSleeve;
+          b.classList.toggle("border-[var(--primary)]", on);
+          b.classList.toggle("bg-[var(--secondary)]", on);
+          b.classList.toggle("text-[var(--foreground)]", on);
+          b.classList.toggle("border-[var(--border)]", !on);
+          b.classList.toggle("text-[var(--muted-foreground)]", !on);
+        });
+        drawCharts(null);
+      });
+    });
+    drawCharts(null);
+
+    // Sleeve Allocation Inspector
+    function renderAlloc(profile) {
+      document.getElementById("allocSleeveLabel").textContent = profile;
+      const mix = Object.entries(SIM.allocs[profile]).sort((a, b) => b[1] - a[1]);
+      document.getElementById("allocBar").innerHTML = mix.map(([sym, pct]) =>
+        `<div title="${sym} ${pct}%" style="width:${pct}%;background:${CHART_COLORS[sym] || 'var(--primary)'}"></div>`
+      ).join("");
+      document.getElementById("allocList").innerHTML = mix.map(([sym, pct]) => `
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-xs inline-block" style="background:${CHART_COLORS[sym] || 'var(--primary)'}"></span>
+            <span class="font-medium">${sym}</span>
+          </span>
+          <span class="text-[var(--muted-foreground)]">${pct.toFixed(2)}%</span>
+        </div>
+      `).join("");
+    }
+    document.querySelectorAll(".alloc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.alloc;
+        document.querySelectorAll(".alloc-btn").forEach((b) => {
+          const on = b.dataset.alloc === p;
+          b.classList.toggle("border-[var(--primary)]", on);
+          b.classList.toggle("bg-[var(--secondary)]", on);
+          b.classList.toggle("text-[var(--foreground)]", on);
+          b.classList.toggle("border-[var(--border)]", !on);
+          b.classList.toggle("text-[var(--muted-foreground)]", !on);
+        });
+        renderAlloc(p);
+      });
+    });
+    renderAlloc("conservative");
+
+    // Top Movers
+    const topByGain = [...SIM.accounts].sort((a, b) => (b.ending - b.initial) - (a.ending - a.initial)).slice(0, 5);
+    document.getElementById("topMovers").innerHTML = topByGain.map((a) => {
+      const gain = a.ending - a.initial;
+      return `
+        <div class="flex items-center justify-between py-1.5 border-b border-[var(--card-border)] last:border-b-0">
+          <div>
+            <span class="font-semibold">${a.id}</span>
+            <span class="text-[var(--muted-foreground)] capitalize ml-2">${a.profile}</span>
+          </div>
+          <div class="text-right">
+            <span class="text-[var(--success)] font-medium">+${fmt$(gain)}</span>
+            <span class="text-[var(--muted-foreground)] ml-2">(${fmtK(a.ending)})</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    // Mandate Book + Master-Detail Inspector
+    let selectedId = "CLIENT-001";
+    function renderInspector(id) {
+      selectedId = id;
+      const a = SIM.accounts.find((x) => x.id === id) || SIM.accounts[0];
+      const gain = a.ending - a.initial;
+      const tierCap = a.profile === "conservative" ? 2 : a.profile === "balanced" ? 3 : 4;
+      const mix = Object.entries(SIM.allocs[a.profile]).sort((x, y) => y[1] - x[1]);
+      document.getElementById("mandateInspector").innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--border)]">
+            <div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">MANDATE INSPECTOR</div>
+              <div class="text-lg font-semibold font-mono">${a.id}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-xs font-mono uppercase bg-[var(--secondary)] border border-[var(--border)]">
+              ${a.profile} · Tier &le; ${tierCap}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs font-mono tabular-nums">
+            <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
+              <div class="text-[var(--muted-foreground)]">Closing NAV</div>
+              <div class="text-sm font-semibold pt-0.5">${fmt$(a.ending)}</div>
+            </div>
+            <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
+              <div class="text-[var(--muted-foreground)]">Net Profit</div>
+              <div class="text-sm font-semibold text-[var(--success)] pt-0.5">+${fmt$(gain)}</div>
+            </div>
+            <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
+              <div class="text-[var(--muted-foreground)]">Total Return</div>
+              <div class="text-sm font-semibold pt-0.5">+${(a.ret * 100).toFixed(2)}%</div>
+            </div>
+            <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)]">
+              <div class="text-[var(--muted-foreground)]">Max Drawdown</div>
+              <div class="text-sm font-semibold pt-0.5">-${(a.dd * 100).toFixed(2)}%</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+              Closing Position Values (D503)
+            </div>
+            <div class="space-y-2">
+              ${mix.map(([sym, pct]) => {
+                const usd = a.ending * (pct / 100);
+                return `
+                  <div class="space-y-1 text-xs font-mono tabular-nums">
+                    <div class="flex justify-between">
+                      <span class="font-medium">${sym}</span>
+                      <span>${fmt$(usd)} <span class="text-[var(--muted-foreground)]">(${pct.toFixed(2)}%)</span></span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+                      <div class="h-full" style="width:${(pct / 30 * 100).toFixed(1)}%;background:${CHART_COLORS[sym] || 'var(--primary)'}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMandateTable() {
+      const q = document.getElementById("accountSearch").value.trim().toLowerCase();
+      const prof = document.getElementById("profileFilter").value;
+      const sort = document.getElementById("sortSelect").value;
+      let rows = SIM.accounts.filter((a) => (!q || a.id.toLowerCase().includes(q) || a.profile.includes(q)) && (prof === "all" || a.profile === prof));
+      rows.sort((a, b) => {
+        if (sort === "end-desc") return b.ending - a.ending;
+        if (sort === "gain-desc") return (b.ending - b.initial) - (a.ending - a.initial);
+        if (sort === "ret-desc") return b.ret - a.ret;
+        return a.id.localeCompare(b.id);
+      });
+      document.getElementById("accountCount").textContent = `${rows.length} / 50`;
+      const tbody = document.getElementById("accountsBody");
+      tbody.innerHTML = rows.map((a) => {
+        const gain = a.ending - a.initial;
+        const active = a.id === selectedId;
+        return `
+          <tr data-id="${a.id}" class="acct-row cursor-pointer transition-colors ${active ? 'bg-[var(--secondary)]' : 'hover:bg-[var(--secondary)]/40'}">
+            <td class="py-2 pr-2 font-semibold">${a.id}</td>
+            <td class="py-2 px-2 capitalize text-[var(--muted-foreground)]">${a.profile}</td>
+            <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">${fmtK(a.initial)}</td>
+            <td class="py-2 px-2 text-right font-medium">${fmt$(a.ending)}</td>
+            <td class="py-2 px-2 text-right text-[var(--success)]">+${fmt$(gain)}</td>
+            <td class="py-2 pl-2 text-right">+${(a.ret * 100).toFixed(2)}%</td>
+          </tr>
+        `;
+      }).join("");
+      tbody.querySelectorAll(".acct-row").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          renderInspector(tr.dataset.id);
+          renderMandateTable();
+        });
+      });
+    }
+    ["accountSearch", "profileFilter", "sortSelect"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderMandateTable);
+      document.getElementById(id).addEventListener("change", renderMandateTable);
+    });
+    renderMandateTable();
+    renderInspector(selectedId);
+
+    // View 3: Timeline + Asset Volume + Blotter
+    (function renderBlotterView() {
+      const W = 700, H = 200, padL = 54, padR = 12, padT = 12, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxVol = Math.max(...SIM.timeline.map((d) => Math.max(d.buys, d.sells)));
+      const step = plotW / SIM.timeline.length;
+      const barW = Math.max(7, step * 0.34);
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none">`;
+      [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+        const y = padT + plotH * (1 - f);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="2 3" />`;
+        svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="12" font-family="monospace" fill="var(--muted-foreground)">${fmtK(maxVol * f)}</text>`;
+      });
+      SIM.timeline.forEach((d, i) => {
+        const gx = padL + i * step + step / 2;
+        const bH = (d.buys / maxVol) * plotH;
+        const sH = (d.sells / maxVol) * plotH;
+        svg += `<g class="tl-bar cursor-pointer" data-day="${d.day}" data-buys="${d.buys}" data-sells="${d.sells}">
+          <rect x="${gx - barW - 1}" y="${padT + plotH - bH}" width="${barW}" height="${Math.max(2, bH)}" fill="var(--chart-1)" />
+          <rect x="${gx + 1}" y="${padT + plotH - sH}" width="${barW}" height="${d.sells > 0 ? Math.max(2, sH) : 0}" fill="var(--chart-2)" />
+          ${i % 3 === 0 ? `<text x="${gx}" y="${H - 6}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground)">D${d.day}</text>` : ""}
+        </g>`;
+      });
+      svg += `</svg>`;
+      const wrap = document.getElementById("timelineChartWrap");
+      wrap.innerHTML = svg;
+      wrap.querySelectorAll(".tl-bar").forEach((g) => {
+        g.addEventListener("mouseenter", () => {
+          document.getElementById("timelineHud").textContent =
+            `Session D${g.dataset.day} · BUY ${fmt$(Number(g.dataset.buys))} · SELL ${fmt$(Number(g.dataset.sells))} · 265 fills`;
+        });
+      });
+
+      document.getElementById("assetVolBody").innerHTML = [...SIM.assets].sort((a, b) => b.notional - a.notional).map((a) => `
+        <tr>
+          <td class="py-1.5 pr-2 font-semibold">${a.symbol}</td>
+          <td class="py-1.5 px-2 text-right">${a.endPx.toFixed(2)}</td>
+          <td class="py-1.5 px-2 text-right text-[var(--muted-foreground)]">${a.buys} / ${a.sells}</td>
+          <td class="py-1.5 pl-2 text-right">${fmt$(a.notional)}</td>
+        </tr>
+      `).join("");
+
+      function renderFills(dayFilter) {
+        const list = SIM.fills.filter((f) => dayFilter === "all" || String(f.day) === dayFilter);
+        document.getElementById("blotterBody").innerHTML = list.map((f) => `
+          <tr>
+            <td class="py-1.5 pr-2 text-[var(--muted-foreground)]">D${f.day}</td>
+            <td class="py-1.5 px-2">${f.order_id}</td>
+            <td class="py-1.5 px-2 text-[var(--muted-foreground)]">${f.account_id}</td>
+            <td class="py-1.5 px-2 font-semibold ${f.side === 'BUY' ? 'text-[var(--chart-1)]' : 'text-[var(--chart-2)]'}">${f.side}</td>
+            <td class="py-1.5 px-2 font-semibold">${f.symbol}</td>
+            <td class="py-1.5 px-2 text-right">${f.qty.toFixed(2)}</td>
+            <td class="py-1.5 px-2 text-right">${f.px.toFixed(4)}</td>
+            <td class="py-1.5 px-2 text-right">${fmt$(f.notional)}</td>
+            <td class="py-1.5 pl-2 text-right text-[var(--success)]">PASS</td>
+          </tr>
+        `).join("");
+      }
+      document.querySelectorAll(".tape-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".tape-btn").forEach((x) => {
+            const on = x === b;
+            x.classList.toggle("border-[var(--primary)]", on);
+            x.classList.toggle("bg-[var(--secondary)]", on);
+            x.classList.toggle("border-[var(--border)]", !on);
+            x.classList.toggle("text-[var(--muted-foreground)]", !on);
+          });
+          renderFills(b.dataset.tape);
+        });
+      });
+      renderFills("all");
+    })();
+
+    // View 4: Policy Engine
+    document.getElementById("policyGrid").innerHTML = [
+      { rule: "CASH_RESERVE", limit: ">= 5.00%", observed: "Min sleeve cash 19.85%", status: "ENFORCED" },
+      { rule: "MAX_ASSET_WEIGHT", limit: "<= 30.00%", observed: "Peak asset GOLD 29.41%", status: "ENFORCED" },
+      { rule: "MAX_SECTOR_WEIGHT", limit: "<= 45.00%", observed: "Pre-trade sector cap checked", status: "ENFORCED" },
+      { rule: "MAX_TURNOVER", limit: "<= 20.00%", observed: "Phased D0-D42 entry", status: "ENFORCED" },
+      { rule: "MIN_LIQUIDITY", limit: ">= 0.70", observed: "Lowest traded SMALL 0.72", status: "ENFORCED" },
+      { rule: "ORDER_IDEMPOTENCY", limit: "0 duplicates", observed: "6,360 unique IDs filled", status: "ENFORCED" }
+    ].map((p) => `
+      <div class="border border-[var(--border)] rounded-md bg-[var(--card)] p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="font-semibold">${p.rule}</span>
+          <span class="text-[var(--success)]">${p.status}</span>
+        </div>
+        <div class="text-lg font-semibold font-mono tabular-nums">${p.limit}</div>
+        <div class="text-xs text-[var(--muted-foreground)] font-mono">${p.observed}</div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
